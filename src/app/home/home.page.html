@@ -1,21 +1,52 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>Calculadora</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="calculator">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+    <div class="display">
+      <div class="previous-operation">
+        {{ previousValue }}
+      </div>
+      <div class="current-value">
+        {{ display }}
+      </div>
+    </div>
+
+    <div class="keypad">
+      <ion-button expand="block" fill="outline" (click)="clear()">CE</ion-button>
+      <ion-button expand="block" fill="outline" (click)="deleteDigit()">←</ion-button>
+      <ion-button expand="block" fill="outline" (click)="squareRoot()">√</ion-button>
+      <ion-button expand="block" fill="outline" (click)="chooseOperator('/')">÷</ion-button>
+
+      <ion-button expand="block" (click)="appendDigit('7')">7</ion-button>
+      <ion-button expand="block" (click)="appendDigit('8')">8</ion-button>
+      <ion-button expand="block" (click)="appendDigit('9')">9</ion-button>
+      <ion-button expand="block" fill="outline" (click)="chooseOperator('*')">×</ion-button>
+
+      <ion-button expand="block" (click)="appendDigit('4')">4</ion-button>
+      <ion-button expand="block" (click)="appendDigit('5')">5</ion-button>
+      <ion-button expand="block" (click)="appendDigit('6')">6</ion-button>
+      <ion-button expand="block" fill="outline" (click)="chooseOperator('-')">−</ion-button>
+
+      <ion-button expand="block" (click)="appendDigit('1')">1</ion-button>
+      <ion-button expand="block" (click)="appendDigit('2')">2</ion-button>
+      <ion-button expand="block" (click)="appendDigit('3')">3</ion-button>
+      <ion-button expand="block" fill="outline" (click)="chooseOperator('+')">+</ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="chooseOperator('^')">xʸ</ion-button>
+      <ion-button expand="block" (click)="appendDigit('0')">0</ion-button>
+      <ion-button expand="block" (click)="appendDecimal()">.</ion-button>
+      <ion-button expand="block" (click)="calculate()">=</ion-button>
+    </div>
+
+    <ion-button expand="block" fill="clear" (click)="showHistory()">
+      Ver historial
+    </ion-button>
+
   </div>
 </ion-content>
+
